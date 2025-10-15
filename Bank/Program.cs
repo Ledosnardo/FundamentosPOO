@@ -1,12 +1,13 @@
 ﻿using Bank;
 
-Customer customer1 = new Customer("Rosen", "11111111");
-BankAccount account1 = new BankAccount(customer1, 1000000.99);
+var banco = new BankInfo("Banco Orc", 123);
+var agencia = new Agency(1001, "27300-000", "(24)99999-9999", banco);
+var cliente = new Customer("Gorbag", "(24)98888-7777", 120);
+var conta = new BankAccount(cliente, agencia, 50);
 
-Console.WriteLine("O nome do cliente da conta 1 é ", account1.Customer.Name);
+Console.WriteLine($"Cliente: {cliente.Name}, Idade (romana): {cliente.GetAgeInRoman()}");
+Console.WriteLine($"Banco: {agencia.Bank.Name}, Agência: {agencia.Number}");
+Console.WriteLine($"Saldo inicial: R${conta.Balance}");
 
-Console.WriteLine("O saldo da conta 1 é ", account1.Balance);
-
-Customer customer2 = new Customer("Pedro", "2222222");
-BankAccount account2 = new BankAccount(customer1, -1000.50);
-
+conta.Saque(20);
+Console.WriteLine($"Saldo após saque: R${conta.Balance}");
